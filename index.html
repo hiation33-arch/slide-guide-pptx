@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>슬라이드 가이드 — PPTX 자동 제작 스킬</title>
+<meta name="description" content="Claude에게 '슬라이드 만들어줘' 한마디로 강의자료·공모전·제안서 슬라이드를 PPTX로 바로 만들어주는 Claude 스킬." />
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --ink: #2c2c2c;
+    --muted: #6b6b6b;
+    --line: #e7e4de;
+    --accent: #4a9090;
+    --accent-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1b1a;
+      --card: #232423;
+      --ink: #ececea;
+      --muted: #a1a1a1;
+      --line: #353634;
+      --accent: #58a6a6;
+      --accent-ink: #10201f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 64px 20px 80px; }
+  header { margin-bottom: 40px; }
+  h1 { font-size: 1.9rem; line-height: 1.35; margin: 0 0 14px; }
+  .lead { font-size: 1.05rem; color: var(--muted); margin: 0; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin: 28px 0 8px;
+    padding: 15px 26px;
+    background: var(--accent); color: var(--accent-ink);
+    border-radius: 10px; font-weight: 700; font-size: 1.05rem;
+    text-decoration: none;
+    transition: transform .12s ease, opacity .12s ease;
+  }
+  .cta:hover { transform: translateY(-1px); opacity: .93; }
+  .cta-note { font-size: .9rem; color: var(--muted); margin: 0 0 40px; }
+  .repo-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .repo-link:hover { text-decoration: underline; }
+  section { margin: 40px 0; }
+  h2 { font-size: 1.3rem; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 24px 0 10px; }
+  ol, ul { padding-left: 22px; margin: 0; }
+  li { margin: 8px 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 20px 24px; margin: 16px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .95rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  code {
+    background: var(--bg); border: 1px solid var(--line);
+    padding: 2px 6px; border-radius: 5px; font-size: .88em;
+  }
+  blockquote {
+    margin: 14px 0; padding: 12px 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--card); border-radius: 0 8px 8px 0;
+    color: var(--muted);
+  }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  .table-scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>슬라이드 가이드 — PPTX 자동 제작 스킬</h1>
+    <p class="lead">
+      Claude에게 “슬라이드 만들어줘” 한마디만 하면, 검증된 5가지 디자인 세트 × 5가지 컬러 팔레트
+      조합으로 강의자료·공모전·제안서 슬라이드를 PPTX 파일로 바로 만들어주는 Claude 스킬입니다.
+      캔바나 구글 슬라이드에 그대로 업로드해서 쓸 수 있어요.
+    </p>
+    <a class="cta" href="slide-guide-pptx.skill" download>⬇ 스킬 파일 다운로드 (.skill)</a>
+    <p class="cta-note">
+      내려받은 파일은 아래 “설치하기” 안내대로 Claude에 업로드하세요 ·
+      <a class="repo-link" href="https://github.com/hiation33-arch/slide-guide-pptx">GitHub 저장소 보기</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>1. 설치하기 (한 번만 하면 됨)</h2>
+    <ol>
+      <li>위 버튼으로 <strong><code>slide-guide-pptx.skill</code></strong> 파일을 다운로드합니다.</li>
+      <li>Claude(웹 claude.ai 또는 데스크톱 앱) 설정 → <strong>기능(Capabilities)</strong> → <strong>스킬(Skills)</strong> 메뉴로 들어갑니다.</li>
+      <li><strong>스킬 업로드</strong> 버튼으로 방금 받은 <code>.skill</code> 파일을 올립니다.
+        <ul><li>화면 위치나 메뉴 이름은 Claude 업데이트에 따라 조금씩 달라질 수 있어요. 안 보이면 설정 검색창에 “스킬”이라고 쳐보세요.</li></ul>
+      </li>
+      <li>설치되면 끝! 이제부터 새 대화를 시작할 때마다 이 스킬을 쓸 수 있어요.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>2. 사용하기</h2>
+    <p>새 Claude 대화창에 아래처럼 말해보세요.</p>
+    <blockquote>“강의자료 슬라이드 만들어줘. 세트 A, 소프트 틸 팔레트로. 브랜드명은 ○○○이고, 내용은 [붙여넣기]”</blockquote>
+    <p>이렇게 4가지만 알려주면 됩니다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>설명</th><th>예시</th></tr></thead>
+        <tbody>
+          <tr><td><strong>용도</strong></td><td>강의자료 / 공모전 / 제안서</td><td>“강의자료 슬라이드”</td></tr>
+          <tr><td><strong>세트</strong></td><td>아래 5종 중 하나 (모르면 Claude가 추천)</td><td>“세트 A”</td></tr>
+          <tr><td><strong>팔레트</strong></td><td>아래 5종 중 하나, 또는 브랜드 컬러 hex 값</td><td>“소프트 틸”</td></tr>
+          <tr><td><strong>브랜드명/발표자</strong></td><td>표지·사이드바에 들어갈 이름</td><td>“그로우 코치”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>용도·세트·팔레트를 안 정해도 괜찮아요. Claude가 뼈대 문서를 참고해서 가장 어울리는 조합을 추천하고 바로 진행합니다.</p>
+
+    <h3>슬라이드 세트 5종</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>세트</th><th>스타일</th><th>이런 데 어울려요</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>미니멀 라인</td><td>깔끔한 강의자료</td></tr>
+          <tr><td>B</td><td>카드 + 아이콘</td><td>입체감 있는 제안서</td></tr>
+          <tr><td>C</td><td>매거진 (세로 사이드바)</td><td>정보량 많은 제안서 — <strong>가장 안정적으로 작동</strong></td></tr>
+          <tr><td>D</td><td>다이나믹 (다크 배경)</td><td>임팩트 있는 공모전</td></tr>
+          <tr><td>E</td><td>기하학 (도형 패턴)</td><td>구조적인 강의자료·공모전</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>컬러 팔레트 5종</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>팔레트</th><th>메인 컬러</th><th>톤</th></tr></thead>
+        <tbody>
+          <tr><td>머스터드</td><td><code>#C4956A</code></td><td>따뜻하고 친근한 톤</td></tr>
+          <tr><td>소프트 틸</td><td><code>#4A9090</code></td><td>세련되고 차분한 톤</td></tr>
+          <tr><td>포레스트 그린</td><td><code>#3D6B5E</code></td><td>자연스럽고 편안한 톤</td></tr>
+          <tr><td>더스티 블루</td><td><code>#5B7FA6</code></td><td>신뢰감 있는 톤</td></tr>
+          <tr><td>차콜</td><td><code>#2C2C2C</code></td><td>무게감 있는 톤</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>자기 브랜드 컬러(hex 값)를 알려주면 그 색으로도 만들어줍니다.</p>
+  </section>
+
+  <section>
+    <h2>3. 알아두면 좋은 점</h2>
+    <div class="card">
+      <ul>
+        <li><strong>세트 C(매거진)</strong>는 완전히 코드로 구현돼 있어서 가장 빠르고 안정적으로 나와요. 처음이라면 세트 C부터 추천드려요.</li>
+        <li>세트 A/B/D/E는 Claude가 매번 원본 디자인을 참고해 새로 변환하는 방식이라, 결과물을 훑어보고 어색한 부분이 있으면 바로 수정을 요청하세요.</li>
+        <li>결과물은 항상 <code>.pptx</code> 파일로 나와요. 캔바에 업로드하거나 구글 슬라이드로 열어서 이어서 편집하시면 됩니다.</li>
+        <li>한글 폰트는 자동으로 맑은 고딕으로 들어가요 — 파워포인트/구글 슬라이드 둘 다에서 정상적으로 보입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    궁금한 점이나 개선하고 싶은 부분이 있으면 언제든
+    <a class="repo-link" href="https://github.com/hiation33-arch/slide-guide-pptx/issues">GitHub 이슈</a>로 남겨주세요.
+  </footer>
+</div>
+</body>
+</html>
